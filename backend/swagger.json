@@ -1,0 +1,39 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API AgriMarket",
+    "description": "Documentación de la API para la plataforma AgriMarket",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/products": {
+      "get": {
+        "summary": "Obtiene todos los productos agrícolas",
+        "responses": {
+          "200": { "description": "Lista de productos" }
+        }
+      },
+      "post": {
+        "summary": "Crea un nuevo producto",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "price": { "type": "number" },
+                  "category": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Producto creado" }
+        }
+      }
+    }
+  }
+}
