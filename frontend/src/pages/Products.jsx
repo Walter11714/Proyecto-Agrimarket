@@ -20,12 +20,12 @@ const Products = () => {
     fetchProducts();
   }, []);
 
-  if (loading) return <p>Cargando productos...</p>;
+  if (loading) return <p style={{ textAlign: 'center' }}>Cargando del campo...</p>;
 
   return (
     <div>
-      <h2>Catálogo de Productos Agrícolas</h2>
-      <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+      <h2 className="page-title">Catálogo de Productos Agrícolas</h2>
+      <div className="products-grid">
         {products.map(p => <ProductCard key={p.id} product={p} />)}
       </div>
     </div>

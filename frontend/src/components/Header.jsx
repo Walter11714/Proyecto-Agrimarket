@@ -4,15 +4,15 @@ import { useAuth } from '../context/AuthContext';
 const Header = () => {
   const { user, logout } = useAuth();
   return (
-    <header style={{ padding: '1rem', background: '#2e7d32', color: 'white', display: 'flex', justifyContent: 'space-between' }}>
-      <h1>AgriMarket</h1>
+    <header className="header">
+      <h1>🌱 AgriMarket</h1>
       {user ? (
-        <div>
-          <span>Hola, {user.name}</span>
-          <button onClick={logout} style={{ marginLeft: '1rem' }}>Salir</button>
+        <div className="user-info">
+          <span>Hola, <strong>{user.name}</strong></span>
+          <button className="btn-logout" onClick={logout}>Salir</button>
         </div>
       ) : (
-        <span>Bienvenido</span>
+        <span className="user-info">Bienvenido a la plataforma</span>
       )}
     </header>
   );

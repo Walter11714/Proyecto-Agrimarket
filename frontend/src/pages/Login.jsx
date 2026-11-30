@@ -15,11 +15,24 @@ const Login = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <div className="form-container">
       <h2>Iniciar Sesión</h2>
-      <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <button type="submit">Entrar</button>
-    </form>
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label>Correo Electrónico:</label>
+          <input 
+            type="email" 
+            placeholder="tu@correo.com" 
+            value={email} 
+            onChange={(e) => setEmail(e.target.value)} 
+            required 
+          />
+        </div>
+        <button type="submit" className="btn" style={{ width: '100%' }}>
+          Entrar
+        </button>
+      </form>
+    </div>
   );
 };
 

@@ -11,21 +11,23 @@ const App = () => {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Header />
-        <nav style={{ padding: '1rem', background: '#f0f0f0' }}>
-          <Link to="/" style={{ margin: '0 10px' }}>Inicio</Link>
-          <Link to="/products" style={{ margin: '0 10px' }}>Productos</Link>
-          <Link to="/login" style={{ margin: '0 10px' }}>Login</Link>
-          <Link to="/dashboard" style={{ margin: '0 10px' }}>Dashboard</Link>
-        </nav>
-        <main style={{ padding: '1rem' }}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-          </Routes>
-        </main>
+        <div className="app-container">
+          <Header />
+          <nav className="navbar">
+            <Link to="/">Inicio</Link>
+            <Link to="/products">Productos</Link>
+            <Link to="/login">Login</Link>
+            <Link to="/dashboard">Dashboard</Link>
+          </nav>
+          <main className="main-content">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/products" element={<Products />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+            </Routes>
+          </main>
+        </div>
       </BrowserRouter>
     </AuthProvider>
   );
